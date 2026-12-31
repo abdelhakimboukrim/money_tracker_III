@@ -40,6 +40,10 @@ CLASS UserRepository
         $query->execute([$fn,$ln,$email,$password_hash]);
         
     }
+}
 
 
+require "../classes/user.php" ;
+$mark = new user(1,"abcd","avdc","igpygpiu","goutf");
+echo $mark->getFullName()[0];
 ?>
