@@ -1,5 +1,5 @@
 <?php
-declare(type_strict=1);
+declare(strict_types=1);
 
 class User{
  private int $id;
@@ -8,7 +8,7 @@ class User{
  private  string $email;
  private string $password_hash;
  
- public function __construct($id,$first,$last,$email,$password_hash){
+ public function __construct(int $id, string $first, string $last , string $email,string $password_hash){
  $this->id =$id ;
  $this->firstName =$first ;
  $this->lastName = $last ;
@@ -22,7 +22,7 @@ class User{
 
     public function getFullName(): array 
     {
-        return [$this-> firstName,this-> lastName];
+        return [$this-> firstName,$this-> lastName];
     }
 
     public function setfullName(string $first,string $last): void
