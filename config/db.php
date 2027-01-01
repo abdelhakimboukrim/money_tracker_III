@@ -1,12 +1,7 @@
 <?php
+require "keys.php";
 
 
-$host = '127.0.0.1';
-$port = '3307';
-$dbName = 'money_manager_III';
-$userName = 'root';
-$password = 'root';
-$charset = 'utf8mb4';
 
 $dbInfos="mysql:host=$host;port=$port;dbname=$dbName; charset=utf8mb4";
 
