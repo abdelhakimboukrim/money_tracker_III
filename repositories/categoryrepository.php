@@ -1,5 +1,5 @@
 <?php
-include "../classes/user.php";
+include "../classes/Category.php";
 CLASS UserRepository
 {
     private PDO $pdo;
@@ -9,35 +9,35 @@ CLASS UserRepository
         $this->pdo = $myPdo;
     }
 
-    public function findByEmail(string $email): ?User
+    public function findByName(string $name): ?Category
     {
-        $query = $this -> pdo->prepare('select * from users where email = ?');
-        $query->execute([$email]);
+        $query = $this -> pdo->prepare('select * from users where name= ?');
+        $query->execute([$name]);
         $fetched = $query->fetch();
         if ($fetched) {
-            $user = new user($fetched['id'], $fetched['firstName'], $fetched['lastName'], $fetched['email'], $fetched['password_hash']);
-            return $user;
+            $category = new Category($fetched['id'], $fetched['name'],$fetched['createdBy']);
+            return $category;
         } 
         
     }
-    public function findById(int $id): ?User
+    public function findById(int $id): ?Category
     {
-        $query = $this-> pdo->prepare('select * from users where id = ?');
+        $query = $this-> pdo->prepare('select * from categories where id = ? and ');
         $query->execute([$id]);
         $fetched = $query->fetch();
         if ($fetched) {
-            $user = new user($fetched['id'], $fetched['firstName'], $fetched['lastName'], $fetched['email'], $fetched['password_hash']);
-            return $user;
+           $category = new Category($fetched['id'], $fetched['name'],$fetched['createdBy']);
+            return $category;
         }
         
     }
-    public function create(User $newuser){
-        $fn=$newuser->getFullName()[0];
-        $ln=$newuser->getFullName()[1];
-        $email=$newuser->getEmail();
+    public function create(Category $newcategory){
+        $name=$newCategory->getName();
+        $createrId=$newCategory->getCreatorId();
+       
         $password_hash =$newuser->getPassword();
-        $query = $this-> pdo->prepare('insert into  users (fisrtName ,lastName,email,password_hash ) values (?,?,?,?)');
-        $query->execute([$fn,$ln,$email,$password_hash]);
+        $query = $this-> pdo->prepare('insert into  categories (name,createdBy) values (?,?)');
+        $query->execute([$name,$createrId]);
         
     }
 }
