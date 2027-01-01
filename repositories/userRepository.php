@@ -22,7 +22,7 @@ CLASS UserRepository
     }
     public function findById(int $id): ?user
     {
-        $query = $mypdo->prepare('select * from users where id = ?');
+        $query = $this-> mypdo->prepare('select * from users where id = ?');
         $query->execute([$id]);
         $fetched = $query->fetch();
         if ($fetched) {
