@@ -40,6 +40,6 @@ CLASS UserRepository
         $query->execute([$fn,$ln,$email,$password_hash]);
         
     }
-}
+
 
 ?>
