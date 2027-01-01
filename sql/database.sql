@@ -14,7 +14,7 @@ CREATE TABLE users (
 alter Table users  
 
     add COLUMN email varchar(100) UNIQUE not null,
-    add column password varchar(100) not NULL
+    add column password_hash varchar(100) not NULL
     
 
 ;
@@ -57,7 +57,7 @@ create table transactions (
 
 
 
-insert into users (`firstName`,lastName,email,password)  VALUES
+insert into users (`firstName`,lastName,email,password_hash)  VALUES
 ('demo','dema', 'demo@gmail.com','demopass');
 
 
