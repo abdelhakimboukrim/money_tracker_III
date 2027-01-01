@@ -25,7 +25,7 @@ class User{
         return [$this-> firstName,$this-> lastName];
     }
 
-    public function setfullName(string $first,string $last): void
+    public function setFullName(string $first,string $last): void
     {
         $this->firstName =$first ;
         $this->lastName = $last ;
@@ -41,6 +41,18 @@ class User{
     {
         $this->email = $email;
     }
+
+
+    public function getPassword(): string
+    {
+        return $this->password_hash;
+    }
+
+    public function setPassword(string $password_hash): void
+    {
+        $this->password_hash = $password_hash;
+    }
+    
 
 }
 
