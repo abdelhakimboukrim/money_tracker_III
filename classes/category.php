@@ -5,7 +5,7 @@ class category{
  private int $id;
  private int $createdBy;
  private string $Name;
- private string  $lastName ;
+
  
  
  public function __construct(int $id, string $name, int $createdBy){
@@ -19,7 +19,7 @@ class category{
         return $this->id;
     }
 
-    public function getName(): array 
+    public function getName(): string 
     {
         return $this->name;
     }
@@ -31,12 +31,12 @@ class category{
     }
    
 
-    public function getCreatorId(): string
+    public function getCreatorId(): int
     {
         return $this->createdBy;
     }
 
-    public function setCreatorId(string $createdBy): void
+    public function setCreatorId(int $createdBy): void
     {
         $this->createdBy = $createdBy;
     }
