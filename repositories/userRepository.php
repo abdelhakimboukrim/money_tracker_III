@@ -2,16 +2,16 @@
 include "../classes/user.php";
 CLASS UserRepository
 {
-    private pdo $myPdo;
+    private PDO $pdo;
 
-    public function __construct(pdo $myPdo)
+    public function __construct(PDO $myPdo)
     {
-        $this->myPdo = $myPdo;
+        $this->pdo = $myPdo;
     }
 
-    public function findByEmail(string $email): ?user
+    public function findByEmail(string $email): ?User
     {
-        $query = $this -> mypdo->prepare('select * from users where email = ?');
+        $query = $this -> pdo->prepare('select * from users where email = ?');
         $query->execute([$email]);
         $fetched = $query->fetch();
         if ($fetched) {
@@ -20,9 +20,9 @@ CLASS UserRepository
         } 
         
     }
-    public function findById(int $id): ?user
+    public function findById(int $id): ?User
     {
-        $query = $this-> mypdo->prepare('select * from users where id = ?');
+        $query = $this-> pdo->prepare('select * from users where id = ?');
         $query->execute([$id]);
         $fetched = $query->fetch();
         if ($fetched) {
@@ -31,12 +31,12 @@ CLASS UserRepository
         }
         
     }
-    public function create(user $newuser){
+    public function create(User $newuser){
         $fn=$newuser->getFullName()[0];
         $ln=$newuser->getFullName()[1];
         $email=$newuser->getEmail();
         $password_hash =$newuser->getPassword();
-        $query = $this-> mypdo->prepare('insert into  users (fisrtName ,lastName,email,password_hash ) values (?,?,?,?)');
+        $query = $this-> pdo->prepare('insert into  users (fisrtName ,lastName,email,password_hash ) values (?,?,?,?)');
         $query->execute([$fn,$ln,$email,$password_hash]);
         
     }
