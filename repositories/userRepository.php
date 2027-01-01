@@ -35,7 +35,7 @@ CLASS UserRepository
         $fn=$newuser->getFullName()[0];
         $ln=$newuser->getFullName()[1];
         $email=$newuser->getEmail();
-        $password_hash =$newuser->getpassword();
+        $password_hash =$newuser->getPassword();
         $query = $this-> mypdo->prepare('insert into  users (fisrtName ,lastName,email,password_hash ) values (?,?,?,?)');
         $query->execute([$fn,$ln,$email,$password_hash]);
         
