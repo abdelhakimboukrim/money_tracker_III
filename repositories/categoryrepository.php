@@ -20,7 +20,7 @@ CLASS CategoryRepository
         } 
         
     }
-    public function findById(int $id): ?Category
+    public function findById(int $id, int $createrId): ?Category
     {
         $query = $this-> pdo->prepare('select * from categories where id = ? and and createdBy = ?');
         $query->execute([$id,$createrId]);
