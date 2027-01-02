@@ -1,6 +1,6 @@
 <?php
 include "../classes/Category.php";
-CLASS UserRepository
+CLASS CategoryRepository
 {
     private PDO $pdo;
 
@@ -9,10 +9,10 @@ CLASS UserRepository
         $this->pdo = $myPdo;
     }
 
-    public function findByName(string $name): ?Category
+    public function findByName(string $name , int $createrId): ?Category
     {
-        $query = $this -> pdo->prepare('select * from users where name= ?');
-        $query->execute([$name]);
+        $query = $this -> pdo->prepare('select * from users where name= ? and createdBy = ?');
+        $query->execute([$name,$createrId]);
         $fetched = $query->fetch();
         if ($fetched) {
             $category = new Category($fetched['id'], $fetched['name'],$fetched['createdBy']);
@@ -22,8 +22,8 @@ CLASS UserRepository
     }
     public function findById(int $id): ?Category
     {
-        $query = $this-> pdo->prepare('select * from categories where id = ? and ');
-        $query->execute([$id]);
+        $query = $this-> pdo->prepare('select * from categories where id = ? and and createdBy = ?');
+        $query->execute([$id,$createrId]);
         $fetched = $query->fetch();
         if ($fetched) {
            $category = new Category($fetched['id'], $fetched['name'],$fetched['createdBy']);
